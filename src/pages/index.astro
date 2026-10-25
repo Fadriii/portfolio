@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
+import { Image } from 'astro:assets';
+import piCam from '../assets/images/pisecuritycam.png';
 
 const now = new Date();
 // shortcut: age is computed at build time on a static site, so it only updates on a rebuild
@@ -144,12 +146,15 @@ const age = now.getFullYear() - 2008 - (now < new Date(now.getFullYear(), 1, 18)
 				</>
 			))}
 		</dl>
-		<article class="mt-12 border-t border-rule pt-6">
-			<p class="font-mono text-xs tracking-[0.06em] text-ink-muted uppercase">Projekt-Vorschau</p>
-			<h3 class="mt-2 font-serif text-2xl">PiSecurityCam</h3>
-			<p class="mt-2">Eine Überwachungskamera auf Basis eines Raspberry Pi.</p>
-			<div class="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
-				<a href="/projekte">Alle Projekte</a>
+		<article class="mt-12 flex flex-col items-start gap-6 border-t border-rule pt-6 sm:flex-row">
+			<Image class="w-full max-w-sm shrink-0 border border-rule sm:w-2/5" src={piCam} alt="Raspberry Pi mit Sensor und Kamera" widths={[400, 800]} sizes="(min-width: 400px) 384px, 100vw" loading="lazy" />
+			<div>
+				<p class="font-mono text-xs tracking-[0.06em] text-ink-muted uppercase">Projekt-Vorschau</p>
+				<h3 class="mt-2 font-serif text-2xl">PiSecurityCam</h3>
+				<p class="mt-2">Eine Überwachungskamera auf Basis eines Raspberry Pi.</p>
+				<div class="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
+					<a href="/projekte">Alle Projekte</a>
+				</div>
 			</div>
 		</article>
 	</Section>
