@@ -1,0 +1,9 @@
+{
+  // Same name as package.json and the GitHub repo
+  "name": "portfolio",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    // Astro's build output (`pnpm build`)
+    "directory": "./dist"
+  }
+}
