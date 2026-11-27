@@ -4,6 +4,7 @@ import Section from '../components/Section.astro';
 import { Image } from 'astro:assets';
 import mitte from '../assets/images/dmtg.png';
 import jungeMitte from '../assets/images/djmtg.png';
+import smartspider from '../assets/images/smartspider-2026.png';
 import fairness from '../assets/images/politics_actions/fairness/fairness1_weinfelden.png';
 ---
 
@@ -25,6 +26,12 @@ import fairness from '../assets/images/politics_actions/fairness/fairness1_weinf
 				</div>
 			))}
 		</div>
+	</Section>
+	<Section id="smartspider" label="Smartspider">
+		<p>
+			So sieht mein politisches Profil auf smartvote aus, Stand 2026. Je weiter aussen ein Punkt liegt, desto stärker unterstütze ich diese Richtung.
+		</p>
+		<Image class="mt-8 w-full max-w-[560px]" src={smartspider} alt="Smartspider mit acht Achsen. Am stärksten: offene Aussenpolitik, liberale Wirtschaftspolitik und ausgebauter Sozialstaat. Mittel: liberale Gesellschaft, Umweltschutz, Law and Order, restriktive Migrations- und Finanzpolitik." widths={[560, 1120]} sizes="min(560px, calc(100vw - 40px))" quality={90} />
 	</Section>
 	<Section id="aktionen" label="Aktionen">
 		<div class="grid gap-12 sm:grid-cols-2">

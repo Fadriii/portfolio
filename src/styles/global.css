@@ -101,4 +101,18 @@
 		background: var(--color-accent-fill-hover);
 		color: var(--color-on-accent);
 	}
+	/* secondary button: inset border keeps it the same height as .btn */
+	a.btn-outline {
+		display: inline-block;
+		color: var(--color-ink);
+		text-decoration: none;
+		padding: 12px 24px;
+		border-radius: 2px;
+		line-height: 22px;
+		box-shadow: inset 0 0 0 1px var(--color-ink);
+	}
+	a.btn-outline:hover {
+		background: var(--color-paper-sunken);
+		color: var(--color-ink);
+	}
 }

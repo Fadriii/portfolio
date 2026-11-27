@@ -32,7 +32,7 @@ const nav = [
 	<body>
 		<div class="mx-auto max-w-[1136px] px-[clamp(20px,5vw,48px)]">
 			<header class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-b border-rule pt-6 pb-4">
-				<a class="plain font-serif text-[22px] leading-7" href="/#top">Fadri Ziegler</a>
+				<a class="plain flex items-center gap-2.5 font-serif text-[22px] leading-7" href="/#top"><img class="size-[26px] -translate-y-0.5" src="/favicon.svg" alt="" />{/* nudged up to the cap-height center of the serif, not the line box */}Fadri Ziegler</a>
 				<nav aria-label="Hauptnavigation" class="flex flex-wrap gap-x-6 text-sm leading-[22px]">
 					{nav.map(([href, label]) => <a class="plain inline-block py-[11px]" href={href}>{label}</a>)}
 				</nav>
@@ -42,9 +42,8 @@ const nav = [
 			</main>
 			<footer id="kontakt" class="border-t border-rule pt-[clamp(48px,8vw,72px)] pb-12">
 				<h2 class="font-mono text-xs leading-4 font-medium tracking-[0.06em] text-ink-muted uppercase">Kontakt</h2>
-				<p class="mt-4">Schreib mir, wenn du eine Frage, eine Idee oder ein Projekt hast.</p>
 				<p class="mt-2"><a href="mailto:kontakt@fadriziegler.ch">kontakt@fadriziegler.ch</a></p>
-				<div class="mt-6 flex flex-wrap items-center gap-2">
+				<div class="mt-4 flex flex-wrap items-center gap-2">
 					{[
 						['mail', 'E-Mail', 'mailto:kontakt@fadriziegler.ch'],
 						['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/fadri-ziegler/'],
