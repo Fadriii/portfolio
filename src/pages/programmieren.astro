@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import { Image } from 'astro:assets';
+import piCam from '../assets/images/pisecuritycam.png';
+import grossrat from '../assets/images/grosserrat.png';
+import pacman from '../assets/images/pacman.png';
+---
+
+<Base title="Programmieren – Fadri Ziegler" description="Programmieren und Projekte von Fadri Ziegler.">
+	<h1 class="pt-[clamp(64px,10vw,112px)] pb-[clamp(48px,8vw,72px)] font-serif text-[clamp(36px,6vw,56px)] leading-[1.07] font-normal tracking-[-0.015em]">Programmieren</h1>
+	<Section id="programmieren" label="Programmieren">
+		<p>Ich programmiere seit über fünf Jahren.</p>
+		<dl class="mt-8 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 border-t border-rule pt-4">
+			{[
+				['Sprachen', [
+					['ts', 'TypeScript', 'https://www.typescriptlang.org'],
+					['js', 'JavaScript', 'https://developer.mozilla.org/docs/Web/JavaScript'],
+					['python', 'Python', 'https://www.python.org'],
+					['cs', 'C#', 'https://learn.microsoft.com/dotnet/csharp/'],
+				]],
+				['Frontend', [
+					['html', 'HTML', 'https://developer.mozilla.org/docs/Web/HTML'],
+					['css', 'CSS', 'https://developer.mozilla.org/docs/Web/CSS'],
+					['tailwind', 'Tailwind CSS', 'https://tailwindcss.com'],
+					['react', 'React', 'https://react.dev'],
+					['vite', 'Vite', 'https://vite.dev'],
+					['astro', 'Astro', 'https://astro.build'],
+				]],
+				['Backend', [
+					['dotnet', '.NET', 'https://dotnet.microsoft.com'],
+					['nodejs', 'Node.js', 'https://nodejs.org'],
+					['express', 'Express', 'https://expressjs.com'],
+					['cloudflare', 'Cloudflare', 'https://www.cloudflare.com'],
+				], 'REST API'],
+				['Datenbanken', [
+					['mysql', 'MySQL', 'https://www.mysql.com'],
+					['postgresql', 'PostgreSQL', 'https://www.postgresql.org'],
+					['mongodb', 'MongoDB', 'https://www.mongodb.com'],
+					['firebase', 'Firebase', 'https://firebase.google.com'],
+				]],
+				['Tools', [
+					['git', 'Git', 'https://git-scm.com'],
+					['github', 'GitHub', 'https://github.com'],
+					['gitlab', 'GitLab', 'https://gitlab.com'],
+					['npm', 'npm', 'https://www.npmjs.com'],
+					['pnpm', 'pnpm', 'https://pnpm.io'],
+					['docker', 'Docker', 'https://www.docker.com'],
+					['podman', 'Podman', 'https://podman.io'],
+				]],
+				['Plattformen', [
+					['windows', 'Windows', 'https://www.microsoft.com/windows'],
+					['linux', 'Linux', 'https://www.kernel.org'],
+					['raspberrypi', 'Raspberry Pi', 'https://www.raspberrypi.com'],
+					['capacitor', 'Capacitor', 'https://capacitorjs.com'],
+				]],
+			].map(([group, tools, extra]) => (
+				<>
+					<dt class="pt-[13px] font-mono text-xs leading-4 tracking-[0.06em] text-ink-muted uppercase">{group}</dt>
+					<dd class="flex flex-wrap items-center gap-2">
+						{tools.map(([icon, name, href]) => (
+							<a class="plain" href={href} title={name} target="_blank" rel="noopener noreferrer">
+								<img class="size-10" src={`/icons/${icon}.svg`} alt={name} loading="lazy" />
+							</a>
+						))}
+						{extra && <span class="ml-2">{extra}</span>}
+					</dd>
+				</>
+			))}
+		</dl>
+	</Section>
+	<Section id="projekte" label="Projekte">
+		<div class="grid gap-12 sm:grid-cols-2">
+			<a class="plain block" href="/projekte/pisecuritycam">
+				<Image class="aspect-[4/3] w-full border border-rule object-cover" src={piCam} alt="Raspberry Pi mit Sensor und Kamera" widths={[400, 800]} sizes="(min-width: 640px) 280px, 100vw" />
+				<p class="mt-4 font-mono text-xs tracking-[0.06em] text-ink-muted uppercase">Programmieren</p>
+				<h3 class="mt-2 font-serif text-2xl">PiSecurityCam</h3>
+				<p class="mt-2">Sicherheitskamera mit Raspberry Pi und Android-App.</p>
+			</a>
+			<a class="plain block" href="/projekte/grossratswahl">
+				<Image class="aspect-[4/3] w-full border border-rule object-cover" src={grossrat} alt="Wahlvisualisierung der Grossratswahlen Thurgau" widths={[400, 800]} sizes="(min-width: 640px) 280px, 100vw" />
+				<p class="mt-4 font-mono text-xs tracking-[0.06em] text-ink-muted uppercase">Programmieren</p>
+				<h3 class="mt-2 font-serif text-2xl">Grossratswahlen Thurgau</h3>
+				<p class="mt-2">Wahlvisualisierung mit Bewertungssystem.</p>
+			</a>
+			<a class="plain block" href="/projekte/pacman">
+				<Image class="aspect-[4/3] w-full border border-rule object-cover" src={pacman} alt="Screenshot des Pac-Man-Spiels" widths={[400, 800]} sizes="(min-width: 640px) 280px, 100vw" />
+				<p class="mt-4 font-mono text-xs tracking-[0.06em] text-ink-muted uppercase">Programmieren</p>
+				<h3 class="mt-2 font-serif text-2xl">My Pac-Man</h3>
+				<p class="mt-2">Ein einfaches Pac-Man-Spiel, meine Abschlussarbeit in der 3. Sek.</p>
+			</a>
+		</div>
+	</Section>
+</Base>

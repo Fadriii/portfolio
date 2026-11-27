@@ -5,6 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+  // /projekte moved into the Programmieren page.
+  redirects: { '/projekte': '/programmieren#projekte' },
   // Self-hosted at build time, so visitors never hit Google's servers.
   fonts: [
     { provider: fontProviders.google(), name: 'Newsreader', cssVariable: '--font-newsreader', weights: [400], styles: ['normal'], fallbacks: ['Georgia', 'Times New Roman', 'serif'] },

@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/Section.astro';
+import { Image } from 'astro:assets';
+import piCam from '../../assets/images/pisecuritycam.png';
+---
+
+<Base title="PiSecurityCam – Fadri Ziegler" description="PiSecurityCam: eine Sicherheitskamera mit Raspberry Pi Backend und mobiler Android-App.">
+	<h1 class="pt-[clamp(64px,10vw,112px)] pb-[clamp(48px,8vw,72px)] font-serif text-[clamp(36px,6vw,56px)] leading-[1.07] font-normal tracking-[-0.015em]">PiSecurityCam</h1>
+	<Image class="mb-[clamp(48px,8vw,72px)] w-full border border-rule" src={piCam} alt="Raspberry Pi mit Sensor und Kamera" widths={[800, 1600]} sizes="(min-width: 1136px) 1040px, 100vw" />
+	<Section id="projekt" label="Projekt">
+		<p>Eine Sicherheitskamera-Anwendung mit Raspberry Pi Backend und mobiler Android-App. Der Raspberry Pi erkennt Bewegungen und nimmt Bilder auf, die App zeigt sie an und meldet neue Ereignisse per Push-Benachrichtigung.</p>
+		<p class="mt-4">Das Projekt war meine Semesterarbeit im 5. und 6. Semester.</p>
+		<ul class="mt-4 list-disc pl-5">
+			<li>Bilderfassungs-Galerie</li>
+			<li>Bewegungserkennung</li>
+			<li>Push-Benachrichtigungen (FCM)</li>
+			<li>Benutzerauthentifizierung</li>
+			<li>Ereignisverwaltung</li>
+		</ul>
+	</Section>
+	<Section id="aufbau" label="Aufbau">
+		<dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
+			<dt class="font-mono text-sm">backend/</dt>
+			<dd>Node.js/Express API Server</dd>
+			<dt class="font-mono text-sm">mobile-app/</dt>
+			<dd>React/Capacitor Android App</dd>
+			<dt class="font-mono text-sm">raspberry-pi/</dt>
+			<dd>Python Motion Capture Script</dd>
+			<dt class="font-mono text-sm">db/</dt>
+			<dd>MySQL Datenbankschema</dd>
+		</dl>
+	</Section>
+	<Section id="stack" label="Stack">
+		<dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-4">
+			{[
+				['Backend', [['nodejs', 'Node.js'], ['express', 'Express'], ['mysql', 'MySQL'], ['firebase', 'Firebase Admin SDK']]],
+				['Mobile App', [['react', 'React'], ['capacitor', 'Capacitor'], ['tailwind', 'Tailwind CSS']]],
+				['Raspberry Pi', [['python', 'Python'], ['raspberrypi', 'Raspberry Pi']]],
+			].map(([group, tools]) => (
+				<>
+					<dt class="pt-[13px] font-mono text-xs leading-4 tracking-[0.06em] text-ink-muted uppercase">{group}</dt>
+					<dd class="flex flex-wrap items-center gap-2">
+						{tools.map(([icon, name]) => <img class="size-10" src={`/icons/${icon}.svg`} alt={name} title={name} loading="lazy" />)}
+					</dd>
+				</>
+			))}
+		</dl>
+		<div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+			<a href="https://github.com/Fadriii/SA_PiSecurityCam" target="_blank" rel="noopener noreferrer">Code auf GitHub</a>
+			<a href="/programmieren#projekte">← Alle Projekte</a>
+		</div>
+	</Section>
+</Base>

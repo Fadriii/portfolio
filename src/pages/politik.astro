@@ -1,11 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
+import { Image } from 'astro:assets';
+import mitte from '../assets/images/dmtg.png';
+import jungeMitte from '../assets/images/djmtg.png';
 ---
 
 <Base title="Politik – Fadri Ziegler" description="Fadri Ziegler und die Politik.">
 	<h1 class="pt-[clamp(64px,10vw,112px)] pb-[clamp(48px,8vw,72px)] font-serif text-[clamp(36px,6vw,56px)] leading-[1.07] font-normal tracking-[-0.015em]">Politik</h1>
-	<Section id="politik" label="Politik">
-		<p>Ich bin politisch aktiv.</p>
+	<Section id="mitgliedschaften" label="Mitgliedschaften">
+		<div class="grid gap-12 sm:grid-cols-2">
+			{[
+				[mitte, 'Logo Die Mitte Thurgau', 'Die Mitte Thurgau', 'Mitglied seit Frühling 2026'],
+				[jungeMitte, 'Logo Junge Mitte Thurgau', 'Junge Mitte Thurgau', 'Mitglied seit Herbst 2026'],
+			].map(([src, alt, name, since]) => (
+				<div>
+					{/* logos are dark-on-transparent; light tile keeps them readable in dark mode */}
+					<div class="flex h-32 items-center justify-center p-4 dark:rounded dark:bg-ink">
+						<Image class="h-full w-auto" src={src} alt={alt} height={96} densities={[1, 2, 3]} quality={90} />
+					</div>
+					<h3 class="mt-4 font-serif text-2xl">{name}</h3>
+					<p class="mt-2">{since}</p>
+				</div>
+			))}
+		</div>
+	</Section>
+	<Section id="aktionen" label="Aktionen">
+		<p>Hier folgen bald meine politischen Aktionen.</p>
 	</Section>
 </Base>
