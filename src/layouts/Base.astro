@@ -9,13 +9,11 @@ interface Props {
 
 const { title, description } = Astro.props;
 
-// /#… anchors must match the <Section id> values in pages/index.astro.
 const nav = [
-	['/#ueber-mich', 'Über mich'],
-	['/#werdegang', 'Werdegang'],
+	['/', 'Über mich'],
 	['/programmieren', 'Programmieren'],
 	['/politik', 'Politik'],
-	['/#kontakt', 'Kontakt'],
+	['#kontakt', 'Kontakt'], // contact section is on every page
 ];
 ---
 
@@ -42,9 +40,26 @@ const nav = [
 			<main>
 				<slot />
 			</main>
-			<footer class="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-rule pt-6 pb-12 text-sm leading-[22px] text-ink-muted">
-				<span>Fadri Ziegler · Romanshorn · {new Date().getFullYear()}</span>
-				<a href="#top">Nach oben</a>
+			<footer id="kontakt" class="border-t border-rule pt-[clamp(48px,8vw,72px)] pb-12">
+				<h2 class="font-mono text-xs leading-4 font-medium tracking-[0.06em] text-ink-muted uppercase">Kontakt</h2>
+				<p class="mt-4">Schreib mir, wenn du eine Frage, eine Idee oder ein Projekt hast.</p>
+				<p class="mt-2"><a href="mailto:kontakt@fadriziegler.ch">kontakt@fadriziegler.ch</a></p>
+				<div class="mt-6 flex flex-wrap items-center gap-2">
+					{[
+						['mail', 'E-Mail', 'mailto:kontakt@fadriziegler.ch'],
+						['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/fadri-ziegler/'],
+						['x', 'X', 'https://x.com/fadrizi_'],
+						['instagram', 'Instagram', 'https://www.instagram.com/fadrizie/'],
+					].map(([icon, name, href]) => (
+						<a class="plain" href={href} title={name} target={href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener noreferrer">
+							<img class="size-10" src={`/icons/${icon}.svg`} alt={name} loading="lazy" />
+						</a>
+					))}
+				</div>
+				<div class="mt-12 flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-rule pt-6 text-sm leading-[22px] text-ink-muted">
+					<span>© {new Date().getFullYear()} Fadri Ziegler · Romanshorn · Alle Rechte vorbehalten</span>
+					<a href="#top">Nach oben</a>
+				</div>
 			</footer>
 		</div>
 	</body>

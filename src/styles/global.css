@@ -26,24 +26,24 @@
 	}
 }
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--color-paper: #171413;
-		--color-paper-sunken: #201c1a;
-		--color-ink: #ece6dd;
-		--color-ink-muted: #a69d94;
-		--color-rule: #35302c;
-		--color-accent: #cb7c7e;
-		--color-accent-fill: #b04349;
-		--color-accent-fill-hover: #9a363b;
-		--color-on-accent: #fbf6f0;
-		--color-accent-tint: #3a2426;
-	}
+/* Dark mode is parked: add data-theme="dark" to <html> to turn it on. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+:root[data-theme="dark"] {
+	--color-paper: #171413;
+	--color-paper-sunken: #201c1a;
+	--color-ink: #ece6dd;
+	--color-ink-muted: #a69d94;
+	--color-rule: #35302c;
+	--color-accent: #cb7c7e;
+	--color-accent-fill: #b04349;
+	--color-accent-fill-hover: #9a363b;
+	--color-on-accent: #fbf6f0;
+	--color-accent-tint: #3a2426;
 }
 
 @layer base {
 	:root {
-		color-scheme: light dark;
+		color-scheme: light;
 	}
 	body {
 		background: var(--color-paper);
@@ -77,6 +77,14 @@
 		text-decoration: none;
 	}
 	a.plain:hover {
+		text-decoration: underline;
+		text-decoration-color: var(--color-accent);
+	}
+	/* Cards: underline only the title, not every line of text */
+	a.plain:has(h3):hover {
+		text-decoration: none;
+	}
+	a.plain:has(h3):hover h3 {
 		text-decoration: underline;
 		text-decoration-color: var(--color-accent);
 	}

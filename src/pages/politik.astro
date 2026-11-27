@@ -4,6 +4,7 @@ import Section from '../components/Section.astro';
 import { Image } from 'astro:assets';
 import mitte from '../assets/images/dmtg.png';
 import jungeMitte from '../assets/images/djmtg.png';
+import fairness from '../assets/images/politics_actions/fairness/fairness1_weinfelden.png';
 ---
 
 <Base title="Politik – Fadri Ziegler" description="Fadri Ziegler und die Politik.">
@@ -26,6 +27,13 @@ import jungeMitte from '../assets/images/djmtg.png';
 		</div>
 	</Section>
 	<Section id="aktionen" label="Aktionen">
-		<p>Hier folgen bald meine politischen Aktionen.</p>
+		<div class="grid gap-12 sm:grid-cols-2">
+			<a class="plain block" href="/politik/fairness">
+				<Image class="aspect-[4/3] w-full border border-rule object-cover object-[50%_40%]" src={fairness} alt="Weckli-Aktion für die Fairness-Initiative im Bahnhof Weinfelden" widths={[400, 800]} sizes="(min-width: 640px) 280px, 100vw" />
+				<p class="mt-4 font-mono text-xs tracking-[0.06em] text-ink-muted uppercase">11.11. Romanshorn · 18.11. Weinfelden</p>
+				<h3 class="mt-2 font-serif text-2xl">MITTEnand Bahnhofsaktion</h3>
+				<p class="mt-2">Am Morgen Weckli verteilt und für ein Ja geworben.</p>
+			</a>
+		</div>
 	</Section>
 </Base>

@@ -1,13 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Section from '../../components/Section.astro';
-import { Image } from 'astro:assets';
-import grossrat from '../../assets/images/grosserrat.png';
 ---
 
 <Base title="Grossratswahlen Thurgau – Fadri Ziegler" description="Grossratswahlen Thurgau: interaktive Wahlvisualisierung mit Bewertungssystem.">
 	<h1 class="pt-[clamp(64px,10vw,112px)] pb-[clamp(48px,8vw,72px)] font-serif text-[clamp(36px,6vw,56px)] leading-[1.07] font-normal tracking-[-0.015em]">Grossratswahlen Thurgau</h1>
-	<Image class="mb-[clamp(48px,8vw,72px)] w-full border border-rule" src={grossrat} alt="Wahlvisualisierung der Grossratswahlen Thurgau" widths={[800, 1600]} sizes="(min-width: 1136px) 1040px, 100vw" />
 	<Section id="projekt" label="Projekt">
 		<p>Eine interaktive Webanwendung zur Visualisierung der Grossratswahlen im Kanton Thurgau, mit einem Bewertungssystem für Benutzer-Feedback.</p>
 		<p class="mt-4">Entstanden in einer Programmierwoche an der IMS.</p>

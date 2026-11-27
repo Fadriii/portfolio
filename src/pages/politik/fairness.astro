@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/Section.astro';
+import { Image } from 'astro:assets';
+import weinfelden1 from '../../assets/images/politics_actions/fairness/fairness1_weinfelden.png';
+import weinfelden2 from '../../assets/images/politics_actions/fairness/fairness2_weinfelden.png';
+import romanshorn from '../../assets/images/politics_actions/fairness/fairness_romanshorn.png';
+
+const slides = [
+	[weinfelden1, 'Vier Personen mit Plakat und Flyern der Fairness-Initiative im Bahnhof Weinfelden', 'Weinfelden, 18.11.2026'],
+	[weinfelden2, 'Gruppenbild mit Plakat «Jede Familie ist anders. Jede verdient faire Steuern.» im Bahnhof Weinfelden', 'Weinfelden, 18.11.2026'],
+	[romanshorn, 'Drei Personen mit Körben voller Weckli und einem Plakat der Fairness-Initiative am Bahnhof Romanshorn', 'Romanshorn, 11.11.2026'],
+] as const;
+---
+
+<Base title="MITTEnand Bahnhofsaktion – Fadri Ziegler" description="MITTEnand Bahnhofsaktion für die Fairness-Initiative in Romanshorn und Weinfelden.">
+	<h1 class="pt-[clamp(64px,10vw,112px)] pb-[clamp(48px,8vw,72px)] font-serif text-[clamp(36px,6vw,56px)] leading-[1.07] font-normal tracking-[-0.015em]">MITTEnand Bahnhofsaktion</h1>
+	<Section id="aktion" label="Aktion">
+		<p>
+			Am Morgen des 11. November in Romanshorn und des 18. November in Weinfelden haben wir am Bahnhof Weckli verteilt und mit Pendlerinnen und Pendlern über die Fairness-Initiative gesprochen.
+		</p>
+		<p class="mt-4">
+			Mit dabei waren Kantonsrätin Sandra Stadler, Stadtpräsident Roger Martin sowie die Kantonsräte Andreas Guhl, Mathias Dietz und Peter Bühler.
+		</p>
+		<div class="relative mt-8" data-carousel>
+			<ul class="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]" tabindex="0" aria-label="Bilder der Aktion, wischen oder Pfeiltasten">
+				{slides.map(([src, alt, caption], i) => (
+					<li class="w-full shrink-0 snap-center">
+						<Image class="aspect-[4/5] w-full bg-paper-sunken object-contain" src={src} alt={alt} widths={[560, 1120]} sizes="(min-width: 640px) 560px, 100vw" loading={i ? 'lazy' : 'eager'} />
+						<p class="mt-2 text-sm text-ink-muted">{caption} · {i + 1}/{slides.length}</p>
+					</li>
+				))}
+			</ul>
+			{[['prev', '‹', 'Vorheriges Bild', 'left-2'], ['next', '›', 'Nächstes Bild', 'right-2']].map(([dir, sign, label, pos]) => (
+				<button type="button" data-dir={dir} aria-label={label} class={`absolute top-[calc(50%-24px)] ${pos} size-11 -translate-y-1/2 cursor-pointer rounded-full bg-paper/85 text-2xl leading-none text-ink shadow transition-opacity disabled:opacity-0`}>{sign}</button>
+			))}
+			<div class="mt-3 flex justify-center gap-2" aria-hidden="true">
+				{slides.map(() => <span class="size-2 rounded-full bg-ink opacity-25 transition-opacity" data-dot></span>)}
+			</div>
+		</div>
+	</Section>
+	<Section id="meinung" label="Meine Meinung">
+		<p class="font-serif text-2xl leading-snug">«Jede Familie ist anders. Jede verdient faire Steuern.»</p>
+		<p class="mt-4">Ich sage Ja zur Fairness-Initiative, weil sie die Individualbesteuerung korrigiert:</p>
+		<ul class="mt-4 list-disc space-y-2 pl-5">
+			<li><strong class="font-semibold">Keine Heiratsstrafe.</strong> Ehepaare zahlen nie mehr Steuern als unverheiratete Paare mit dem gleichen Einkommen.</li>
+			<li><strong class="font-semibold">Freie Wahl des Familienmodells.</strong> Der Staat soll nicht vorschreiben, wie Paare Arbeit und Familie aufteilen. Familien mit einem Haupteinkommen werden mit der Individualbesteuerung benachteiligt.</li>
+			<li><strong class="font-semibold">Weniger Bürokratie.</strong> Statt zwei Steuererklärungen pro Ehepaar bleibt es bei einer gemeinsamen.</li>
+		</ul>
+		<div class="mt-8"><a href="/politik#aktionen">← Alle Aktionen</a></div>
+	</Section>
+</Base>
+
+<script>
+	for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
+		const track = root.querySelector('ul')!;
+		const dots = root.querySelectorAll('[data-dot]');
+		const [prev, next] = root.querySelectorAll<HTMLButtonElement>('button');
+		const update = () => {
+			const i = Math.round(track.scrollLeft / track.clientWidth);
+			dots.forEach((d, k) => ((d as HTMLElement).style.opacity = k === i ? '1' : ''));
+			prev.disabled = i === 0;
+			next.disabled = i === dots.length - 1;
+		};
+		for (const b of [prev, next]) b.addEventListener('click', () => track.scrollBy({ left: (b === prev ? -1 : 1) * track.clientWidth, behavior: 'smooth' }));
+		track.addEventListener('scroll', update, { passive: true });
+		update();
+	}
+</script>
